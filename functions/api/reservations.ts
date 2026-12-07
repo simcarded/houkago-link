@@ -1,6 +1,7 @@
 import type { Env } from '../_lib/types';
 import { assertSameOrigin, getSession, jsonResponse } from '../_lib/auth';
 import { validReservation } from '../_lib/reservation';
+import { createCheckInToken } from '../_lib/checkin';
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   if (!env.DB) return jsonResponse({ error: 'DB未接続' }, 503);
@@ -18,7 +19,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const { results } = await stmt.all<Record<string, unknown>>();
 
   return jsonResponse({
-    reservations: (results || []).map((r) => ({
+    reservations: await Promise.all((results || []).map(async (r) => ({
       id: r.id,
       spaceId: r.space_id,
       spaceName: r.space_name,
@@ -29,7 +30,10 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
       status: r.status,
       isDemo: Boolean(r.is_demo),
       createdAt: r.created_at,
-    })),
+      ...(!allForAdmin && Boolean(Number(r.is_demo)) && r.status === 'confirmed' && env.SESSION_SECRET
+        ? { checkInToken: await createCheckInToken(String(r.id), String(r.reserve_date), String(r.end_time), env.SESSION_SECRET) }
+        : {}),
+    }))),
   });
 };
 
@@ -57,7 +61,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   const result = await env.DB.prepare(
     `INSERT INTO reservations (id, space_id, user_sub, reserve_date, start_time, end_time, seats_count, status)
      SELECT ?, ?, ?, ?, ?, ?, ?, 'confirmed'
-     WHERE EXISTS (SELECT 1 FROM spaces WHERE id = ? AND is_published = 1 AND is_demo = 0 AND open_time <= ? AND close_time >= ?)
+     WHERE EXISTS (SELECT 1 FROM spaces WHERE id = ? AND (is_published = 1 OR is_demo = 1) AND open_time <= ? AND close_time >= ?)
        AND EXISTS (SELECT 1 FROM users WHERE sub = ? AND session_version IS ?)
        AND NOT EXISTS (
          SELECT 1 FROM reservations
@@ -113,5 +117,9 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     );
   }
 
-  return jsonResponse({ ok: true, id }, 201);
+  const space = await env.DB.prepare('SELECT is_demo FROM spaces WHERE id = ?').bind(spaceId).first<{ is_demo: number }>();
+  const checkInToken = Number(space?.is_demo) === 1 && env.SESSION_SECRET
+    ? await createCheckInToken(id, reserveDate, endTime, env.SESSION_SECRET)
+    : undefined;
+  return jsonResponse({ ok: true, id, ...(checkInToken ? { checkInToken } : {}) }, 201);
 };

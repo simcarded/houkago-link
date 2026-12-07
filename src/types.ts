@@ -40,6 +40,7 @@ export interface Reservation {
   status: 'confirmed' | 'cancelled' | 'checked_in';
   isDemo?: boolean;
   createdAt: string;
+  checkInToken?: string;
 }
 
 export interface RegionStat {

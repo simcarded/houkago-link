@@ -26,7 +26,7 @@ test('ホームにサンプル100件を表示し、選んだ地点を地図に�
   await expect(page.getByTestId('demo-location-card')).toHaveCount(100);
 
   const selectedName = '【サンプル】愛知県の地点 100';
-  await page.getByRole('button', { name: `${selectedName}を地図で表示` }).click();
+  await page.getByRole('button', { name: `${selectedName}の場所と詳細を表示` }).click();
   const mapSelection = page.getByTestId('selected-facility-route');
   await expect(mapSelection).toContainText(selectedName);
   await expect(mapSelection).toContainText('サンプル地点・予約や経路案内には使用できません');

@@ -26,7 +26,7 @@ export const onRequestPatch: PagesFunction<Env> = async ({ request, env, params 
       SET reserve_date = ?, start_time = ?, end_time = ?, seats_count = ?
       WHERE r.id = ? AND r.user_sub = ? AND r.status = 'confirmed'
         AND EXISTS (SELECT 1 FROM users WHERE sub = ? AND session_version IS ?)
-        AND EXISTS (SELECT 1 FROM spaces s WHERE s.id = r.space_id AND s.is_published = 1 AND s.is_demo = 0 AND s.open_time <= ? AND s.close_time >= ?)
+        AND EXISTS (SELECT 1 FROM spaces s WHERE s.id = r.space_id AND (s.is_published = 1 OR s.is_demo = 1) AND s.open_time <= ? AND s.close_time >= ?)
         AND NOT EXISTS (SELECT 1 FROM reservations other WHERE other.id != r.id AND other.user_sub = r.user_sub
           AND other.reserve_date = ? AND other.status IN ('confirmed', 'checked_in')
           AND NOT (other.end_time <= ? OR other.start_time >= ?))

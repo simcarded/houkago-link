@@ -67,8 +67,8 @@ export function ExplorePage({
         setUserLocation({ lat: pos.coords.latitude, lng: pos.coords.longitude });
       },
       () => {
-        setLocError('位置情報の許可が得られなかったため、名古屋駅付近を基準にします。');
-        setUserLocation({ lat: 35.1709, lng: 136.8815 });
+        setLocError('現在地を取得できませんでした。住所入力で検索するか、ブラウザの位置情報設定をご確認ください。');
+        setUserLocation(null);
       },
       { timeout: 6000 },
     );
@@ -308,7 +308,7 @@ export function ExplorePage({
             selectedId={selectedMapId}
             onSelect={(sp) => {
               setSelectedMapId(sp.id);
-              if (!sp.isDemo) onSelectSpace(sp);
+              onSelectSpace(sp);
             }}
             onBoundsFilter={(b) => setBoundsBox(b)}
             userLocation={userLocation}

@@ -19,6 +19,7 @@
     "lucide-react": "^1.73.0",
     "maplibre-gl": "^6.18.0",
     "motion": "^14.14.0",
+    "qrcode": "^1.5.4",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
@@ -26,6 +27,7 @@
     "@cloudflare/workers-types": "^5.20261116.1",
     "@eslint/js": "^9.18.0",
     "@playwright/test": "^1.50.0",
+    "@types/qrcode": "^1.5.6",
     "@types/react": "^19.0.8",
     "@types/react-dom": "^19.0.3",
     "@vitejs/plugin-react": "^4.3.4",

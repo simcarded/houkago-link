@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Calendar, Heart, LogIn, LogOut, Trash2 } from 'lucide-react';
 import type { Facility, Reservation, UserSession } from '../types';
 import { GlassCard } from '../components/LiquidUI';
+import { ReservationQr } from '../components/ReservationQr';
 
 interface MyPageProps {
   session: UserSession;
@@ -115,7 +116,7 @@ export function MyPage({
                     <div className="font-bold text-slate-900">{r.spaceName}</div>
                     <div className="text-slate-600">
                       {r.reserveDate} {r.startTime}〜{r.endTime} ・ {r.seatsCount}席 ・{' '}
-                      {r.isDemo && <span className="font-bold text-amber-700">サンプル予約（施設は実在しません） ・ </span>}
+                      {r.isDemo && <span className="font-bold text-amber-700">デモ予約（施設・席は架空） ・ </span>}
                       <span className="font-medium text-blue-700">
                         {r.status === 'checked_in' ? 'チェックイン済' : '予約確定'}
                       </span>
@@ -133,6 +134,7 @@ export function MyPage({
                       <Trash2 className="h-3.5 w-3.5" /> 取消
                     </button>
                   </div>
+                  {r.isDemo && r.status === 'confirmed' && <div className="w-full basis-full border-t border-slate-200 pt-2"><ReservationQr ticket={r.checkInToken} compact /></div>}
                 </div>
               ))}
             </div>

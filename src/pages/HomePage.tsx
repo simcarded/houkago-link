@@ -192,7 +192,7 @@ export function HomePage({
             <FacilityMap
               spaces={demoSpaces}
               selectedId={selectedDemoId}
-              onSelect={(space) => setSelectedDemoId(space.id)}
+              onSelect={(space) => { setSelectedDemoId(space.id); onSelectSpace(space); }}
               heightClass="h-[360px] lg:h-[460px]"
             />
           </Suspense>
@@ -206,9 +206,9 @@ export function HomePage({
                 key={space.id}
                 type="button"
                 data-testid="demo-location-card"
-                aria-label={`${space.name}を地図で表示`}
+                aria-label={`${space.name}の場所と詳細を表示`}
                 aria-pressed={selectedDemoId === space.id}
-                onClick={() => selectDemoLocation(space)}
+                onClick={() => { selectDemoLocation(space); onSelectSpace(space); }}
                 className={`rounded-xl border px-3 py-2 text-left transition ${selectedDemoId === space.id ? 'border-amber-500 bg-amber-50 ring-1 ring-amber-300' : 'border-slate-200 bg-white/80 hover:border-amber-300 hover:bg-amber-50/60'}`}
               >
                 <span className="block text-[10px] font-semibold text-amber-800">サンプル地点 {String(index + 1).padStart(3, '0')} ・ {space.regionName}</span>

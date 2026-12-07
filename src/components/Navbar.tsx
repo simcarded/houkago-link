@@ -6,6 +6,7 @@ export type AppRoute =
   | '/'
   | '/explore'
   | '/mypage'
+  | '/checkin'
   | '/admin';
 
 interface NavbarProps {

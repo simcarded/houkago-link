@@ -12,6 +12,7 @@ import { Navbar, type AppRoute } from './components/Navbar';
 import { ErrorRetryCard, FullPageSkeleton } from './components/LiquidUI';
 import { SpaceDetailModal } from './components/SpaceDetailModal';
 import { HomePage } from './pages/HomePage';
+import { CheckinPage } from './pages/CheckinPage';
 const ExplorePage = lazy(() => import('./pages/ExplorePage').then((module) => ({ default: module.ExplorePage })));
 const MyPage = lazy(() => import('./pages/MyPage').then((module) => ({ default: module.MyPage })));
 const AdminPage = lazy(() => import('./pages/AdminPage').then((module) => ({ default: module.AdminPage })));
@@ -20,6 +21,7 @@ function parseRoute(pathname: string): AppRoute {
   if (
     pathname === '/explore' ||
     pathname === '/mypage' ||
+    pathname === '/checkin' ||
     pathname === '/admin'
   ) {
     return pathname;
@@ -137,17 +139,18 @@ export function App() {
     space: Facility; reserveDate: string; startTime: string; endTime: string; seatsCount: number;
   }) => {
     if (!session.authenticated) return { ok: false, error: '予約するにはGoogleログインが必要です。' };
-    if (space.isSimulation) return { ok: false, error: 'この施設はオンライン予約に対応していません。' };
     try {
       const res = await fetch('/api/reservations', {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin',
         body: JSON.stringify({ spaceId: space.id, reserveDate, startTime, endTime, seatsCount }),
       });
-      const json = (await res.json()) as { ok?: boolean; id?: string; error?: string };
+      const json = (await res.json()) as { ok?: boolean; id?: string; checkInToken?: string; error?: string };
       if (!res.ok || !json.ok) return { ok: false, error: json.error || '予約保存エラー' };
       const created: Reservation = {
         id: json.id || `res-${Date.now()}`, spaceId: space.id, spaceName: space.name,
         reserveDate, startTime, endTime, seatsCount, status: 'confirmed', createdAt: new Date().toISOString(),
+        isDemo: space.isDemo || space.isSimulation,
+        checkInToken: json.checkInToken,
       };
       setReservations((current) => [created, ...current]);
       return { ok: true, reservation: created };
@@ -180,6 +183,19 @@ export function App() {
     }
     const next = reservations.map((reservation) => reservation.id === id ? { ...reservation, ...changes } : reservation);
     setReservations(next);
+  };
+
+  const handleCheckIn = async (ticket: string) => {
+    const response = await fetch('/api/checkin', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin',
+      body: JSON.stringify({ ticket }),
+    });
+    const data = await response.json() as { error?: string; reservation?: { id: string; spaceName: string; reserveDate: string; startTime: string; endTime: string } };
+    if (!response.ok || !data.reservation) throw new Error(data.error || 'チェックインできませんでした。');
+    setReservations((current) => current.map((r) => r.id === data.reservation?.id
+      ? { ...r, status: 'checked_in', checkInToken: undefined }
+      : r));
+    return data.reservation;
   };
 
   if (loading) {
@@ -258,6 +274,7 @@ export function App() {
                     }}
                   />
                 )}
+                {route === '/checkin' && <CheckinPage session={session} onCheckIn={handleCheckIn} />}
                 {route === '/admin' && (
                   <AdminPage
                     session={session}
@@ -272,7 +289,7 @@ export function App() {
 
         <footer className="mx-auto max-w-7xl px-4 sm:px-6 pt-8 text-center text-[11px] text-slate-500 space-y-1">
           <div>放課後Link｜学習場所の検索・予約</div>
-          <div>施設情報や予約枠は運営者の確認後に掲載しています。利用前に各施設の案内をご確認ください。</div>
+          <div>デモ施設・住所・空席・予約・チェックインは架空の情報と記録です。実際の訪問や施設利用には使えません。</div>
           <div><a href="/privacy.html" className="text-blue-700 underline">データの取扱い</a></div>
         </footer>
 
