@@ -1,8 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import * as maplibregl from 'maplibre-gl';
+import { setWorkerUrl } from 'maplibre-gl';
+import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { ExternalLink, MapPin, Navigation } from 'lucide-react';
 import type { Facility } from '../types';
+
+// MapLibre v6 needs the bundled worker URL when used through Vite.
+setWorkerUrl(maplibreWorkerUrl);
 
 interface FacilityMapProps {
   spaces: Facility[];
