@@ -109,6 +109,9 @@ export function App() {
   const allSpaces = dataSource === 'd1'
     ? baseSpaces.filter((space) => !space.isSimulation && !space.isDemo)
     : [];
+  const demoSpaces = dataSource === 'd1'
+    ? baseSpaces.filter((space) => !space.isSimulation && space.isDemo)
+    : [];
 
   const handleToggleFavorite = async (spaceId: string) => {
     const nextFav = !favoriteIds.includes(spaceId);
@@ -208,6 +211,7 @@ export function App() {
                 {route === '/' && (
                   <HomePage
                     spaces={allSpaces}
+                    demoSpaces={demoSpaces}
                     favoriteIds={favoriteIds}
                     reservations={reservations}
                     onQuickSearch={(q) => {
@@ -221,6 +225,7 @@ export function App() {
                 {route === '/explore' && (
                   <ExplorePage
                     spaces={allSpaces}
+                    demoSpaces={demoSpaces}
                     filters={filters}
                     onChangeFilters={setFilters}
                     onResetFilters={() => setFilters(DEFAULT_FILTERS)}

@@ -14,6 +14,7 @@ import { GlassCard } from '../components/LiquidUI';
 
 interface ExplorePageProps {
   spaces: Facility[];
+  demoSpaces: Facility[];
   filters: SearchFilters;
   onChangeFilters: (next: SearchFilters) => void;
   onResetFilters: () => void;
@@ -22,6 +23,7 @@ interface ExplorePageProps {
 
 export function ExplorePage({
   spaces,
+  demoSpaces,
   filters,
   onChangeFilters,
   onResetFilters,
@@ -302,11 +304,11 @@ export function ExplorePage({
 
         <div className={`lg:col-span-7 ${mobileView === 'list' ? 'hidden lg:block' : 'block'}`}>
           <FacilityMap
-            spaces={filteredSpaces}
+            spaces={[...filteredSpaces, ...demoSpaces]}
             selectedId={selectedMapId}
             onSelect={(sp) => {
               setSelectedMapId(sp.id);
-              onSelectSpace(sp);
+              if (!sp.isDemo) onSelectSpace(sp);
             }}
             onBoundsFilter={(b) => setBoundsBox(b)}
             userLocation={userLocation}

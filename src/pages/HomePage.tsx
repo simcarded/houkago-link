@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { lazy, Suspense, useRef, useState } from 'react';
 import {
   ArrowRight,
   CalendarCheck,
@@ -11,8 +11,11 @@ import type { Facility, Reservation } from '../types';
 import type { AppRoute } from '../components/Navbar';
 import { AnimatedNumber, GlassCard, SpaceIllustration } from '../components/LiquidUI';
 
+const FacilityMap = lazy(() => import('../components/FacilityMap').then((module) => ({ default: module.FacilityMap })));
+
 interface HomePageProps {
   spaces: Facility[];
+  demoSpaces: Facility[];
   favoriteIds: string[];
   reservations: Reservation[];
   onQuickSearch: (query: string) => void;
@@ -22,6 +25,7 @@ interface HomePageProps {
 
 export function HomePage({
   spaces,
+  demoSpaces,
   favoriteIds,
   reservations,
   onQuickSearch,
@@ -29,6 +33,8 @@ export function HomePage({
   onSelectSpace,
 }: HomePageProps) {
   const [query, setQuery] = useState('');
+  const [selectedDemoId, setSelectedDemoId] = useState<string | null>(null);
+  const demoMapRef = useRef<HTMLDivElement | null>(null);
 
   const availableSpaces = spaces.filter((s) => s.availableSeats > 0);
   const favoriteSpaces = spaces.filter((s) => favoriteIds.includes(s.id));
@@ -37,6 +43,11 @@ export function HomePage({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     onQuickSearch(query);
+  };
+
+  const selectDemoLocation = (space: Facility) => {
+    setSelectedDemoId(space.id);
+    demoMapRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   return (
@@ -163,6 +174,50 @@ export function HomePage({
             </GlassCard>
           ))}
         </div>
+      </section>
+
+      <section className="space-y-3" data-testid="demo-locations-home">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-lg font-bold text-slate-900">愛知県全域のサンプル地点</h2>
+            <p className="mt-1 text-xs text-slate-600">ホームに表示している地点は、画面表示用に作成した架空データです。</p>
+          </div>
+          <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-900">サンプル {demoSpaces.length} 件</span>
+        </div>
+        <p className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-950">
+          施設・住所・空席は実在情報ではありません。訪問、予約、経路検索には使えません。地点を選ぶと、下の地図で位置を表示します。
+        </p>
+        <div ref={demoMapRef} className="scroll-mt-4">
+          <Suspense fallback={<div className="h-[360px] lg:h-[460px] rounded-3xl bg-slate-100 animate-pulse" aria-label="地図を読み込んでいます" />}>
+            <FacilityMap
+              spaces={demoSpaces}
+              selectedId={selectedDemoId}
+              onSelect={(space) => setSelectedDemoId(space.id)}
+              heightClass="h-[360px] lg:h-[460px]"
+            />
+          </Suspense>
+        </div>
+        {demoSpaces.length === 0 ? (
+          <GlassCard className="p-5 text-sm text-slate-600">現在、表示できるサンプル地点はありません。</GlassCard>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2">
+            {demoSpaces.map((space, index) => (
+              <button
+                key={space.id}
+                type="button"
+                data-testid="demo-location-card"
+                aria-label={`${space.name}を地図で表示`}
+                aria-pressed={selectedDemoId === space.id}
+                onClick={() => selectDemoLocation(space)}
+                className={`rounded-xl border px-3 py-2 text-left transition ${selectedDemoId === space.id ? 'border-amber-500 bg-amber-50 ring-1 ring-amber-300' : 'border-slate-200 bg-white/80 hover:border-amber-300 hover:bg-amber-50/60'}`}
+              >
+                <span className="block text-[10px] font-semibold text-amber-800">サンプル地点 {String(index + 1).padStart(3, '0')} ・ {space.regionName}</span>
+                <span className="mt-0.5 block text-xs font-semibold text-slate-800">{space.name}</span>
+                <span className="mt-1 block text-[10px] text-slate-500">地図上の位置を表示</span>
+              </button>
+            ))}
+          </div>
+        )}
       </section>
     </div>
   );

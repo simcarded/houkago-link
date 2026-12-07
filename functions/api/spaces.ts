@@ -48,7 +48,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
           AND r.start_time <= ? AND r.end_time > ?
       ), 0) AS booked_seats
     FROM spaces s
-    ${allowAll ? '' : 'WHERE s.is_published = 1 AND s.is_demo = 0'}
+    ${allowAll ? '' : 'WHERE (s.is_demo = 1 OR (s.is_published = 1 AND s.is_demo = 0))'}
     ORDER BY s.created_at ASC
   `;
   const { results } = await env.DB.prepare(sql).bind(today, time, time).all<SpaceRow>();

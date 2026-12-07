@@ -28,7 +28,13 @@ function featureCollection(spaces: Facility[], selectedId: string | null) {
     features: spaces.map((space) => ({
       type: 'Feature' as const,
       geometry: { type: 'Point' as const, coordinates: [space.lng, space.lat] },
-      properties: { id: space.id, name: space.name, isDemo: space.isDemo, selected: space.id === selectedId },
+      properties: {
+        id: space.id,
+        name: space.name,
+        displayName: space.isDemo ? `【サンプル】${space.name}` : space.name,
+        isDemo: space.isDemo,
+        selected: space.id === selectedId,
+      },
     })),
   };
 }
@@ -49,7 +55,7 @@ export function FacilityMap({
   const userLocationRef = useRef(userLocation);
   const [mapMode, setMapMode] = useState<'osm-vector' | 'gsi-raster'>('osm-vector');
   const [mapError, setMapError] = useState(false);
-  const selected = spaces.find((space) => space.id === selectedId) || spaces[0] || null;
+  const selected = spaces.find((space) => space.id === selectedId) || null;
 
   spacesRef.current = spaces;
   onSelectRef.current = onSelect;
@@ -108,6 +114,9 @@ export function FacilityMap({
         cluster: true,
         clusterRadius: 42,
         clusterMaxZoom: 14,
+        clusterProperties: {
+          demo_count: ['+', ['case', ['==', ['get', 'isDemo'], true], 1, 0]],
+        },
       });
       map.addSource('houkago-user-location', {
         type: 'geojson',
@@ -127,7 +136,11 @@ export function FacilityMap({
         source: SOURCE_ID,
         filter: ['has', 'point_count'],
         paint: {
-          'circle-color': ['step', ['get', 'point_count'], '#2563eb', 10, '#1d4ed8', 30, '#1e40af'],
+          'circle-color': [
+            'case',
+            ['==', ['get', 'demo_count'], ['get', 'point_count']], '#d97706',
+            ['step', ['get', 'point_count'], '#2563eb', 10, '#1d4ed8', 30, '#1e40af'],
+          ],
           'circle-radius': ['step', ['get', 'point_count'], 18, 10, 22, 30, 27],
           'circle-stroke-width': 2,
           'circle-stroke-color': '#ffffff',
@@ -160,7 +173,7 @@ export function FacilityMap({
         minzoom: 11,
         filter: ['!', ['has', 'point_count']],
         layout: {
-          'text-field': ['get', 'name'],
+          'text-field': ['get', 'displayName'],
           'text-font': ['Open Sans Semibold'],
           'text-size': 11,
           'text-offset': [0, 1.35],

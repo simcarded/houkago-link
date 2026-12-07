@@ -196,6 +196,7 @@ export function DemoPage(props: DemoPageProps) {
           {step === 3 && (
             <HomePage
               spaces={props.spaces}
+              demoSpaces={[]}
               favoriteIds={props.favoriteIds}
               reservations={props.reservations}
               onQuickSearch={() => setStep(4)}
@@ -234,6 +235,7 @@ export function DemoPage(props: DemoPageProps) {
               {step4Tab === 'book' ? (
                 <ExplorePage
                   spaces={props.spaces}
+                  demoSpaces={[]}
                   filters={props.filters}
                   onChangeFilters={props.onChangeFilters}
                   onResetFilters={props.onResetFilters}
