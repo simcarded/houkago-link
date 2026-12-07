@@ -158,7 +158,7 @@ export function HomePage({
               onClick={() => onSelectSpace(space)}
               className="p-4 space-y-3"
             >
-              <SpaceIllustration hue={space.themeHue} providerType={space.providerType} label={space.name} />
+              <SpaceIllustration hue={space.themeHue} providerType={space.providerType} label={space.name} imageUrl={space.imageUrl} imageCredit={space.imageCredit} imageSourceUrl={space.imageSourceUrl} imageLicenseUrl={space.imageLicenseUrl} />
               <div>
                 <div className="flex items-center justify-between gap-2 text-xs text-slate-500">
                   <span>{space.regionName}</span>

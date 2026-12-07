@@ -1,5 +1,6 @@
 import type { Env } from '../_lib/types';
 import { assertSameOrigin, getSession, jsonResponse } from '../_lib/auth';
+import { getFacilityImage } from '../_lib/facility-images';
 
 interface SpaceRow {
   id: string;
@@ -79,6 +80,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
     isPublished: Boolean(row.is_published),
     isDemo: Boolean(row.is_demo),
     themeHue: row.theme_hue,
+    ...getFacilityImage(row.id),
   }));
 
   return jsonResponse({ spaces });

@@ -2,6 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import type { Facility, Reservation, SearchFilters, UserSession } from './types';
 import { DEFAULT_FILTERS } from './data/demoData';
+import facilityImages from './data/facilityImages';
 import {
   fetchFavorites,
   fetchReservations,
@@ -54,8 +55,14 @@ export function App() {
         sessionRequest.then((current) => fetchReservations(current.authenticated)),
       ]);
       setSession(sess);
-      setBaseSpaces(spRes.spaces);
-      loadedSpaces.current = spRes.spaces;
+      const spacesWithImages = spRes.spaces.map((space) => {
+        const demoNumber = /^demo-aichi-(\d{3})$/.exec(space.id);
+        const imageIndex = demoNumber ? 8 + Number(demoNumber[1]) : -1;
+        const image = imageIndex > 8 ? facilityImages.find((item) => item.index === imageIndex) : undefined;
+        return image ? { ...space, imageUrl: image.url, imageCredit: image.creator || image.title, imageSourceUrl: image.source, imageLicenseUrl: image.license } : space;
+      });
+      setBaseSpaces(spacesWithImages);
+      loadedSpaces.current = spacesWithImages;
       setDataSource(spRes.source);
       setFavoriteIds(favs);
       setReservations(resv);

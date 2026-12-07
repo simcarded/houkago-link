@@ -138,10 +138,18 @@ export function SpaceIllustration({
   hue = 212,
   providerType,
   label,
+  imageUrl,
+  imageCredit,
+  imageSourceUrl,
+  imageLicenseUrl,
 }: {
   hue?: number;
   providerType: ProviderType;
   label: string;
+  imageUrl?: string;
+  imageCredit?: string;
+  imageSourceUrl?: string;
+  imageLicenseUrl?: string;
 }) {
   const tag =
     providerType === 'enterprise'
@@ -157,6 +165,16 @@ export function SpaceIllustration({
         background: `linear-gradient(135deg, hsla(${hue}, 82%, 95%, 1) 0%, hsla(${hue + 14}, 75%, 88%, 1) 100%)`,
       }}
     >
+      {imageUrl ? (
+        <>
+          <img src={imageUrl} alt={`${label}のイメージ写真`} className="h-full w-full object-cover" loading="lazy" />
+          {imageCredit && imageSourceUrl && (
+            <a href={imageSourceUrl} target="_blank" rel="noreferrer" className="absolute bottom-2 right-2 rounded bg-black/65 px-2 py-1 text-[10px] text-white underline" onClick={(event) => event.stopPropagation()}>
+              写真: {imageCredit}{imageLicenseUrl ? `（${imageLicenseUrl.includes('creativecommons.org/publicdomain') ? 'PDM' : `CC ${imageLicenseUrl.split('/').slice(-3, -1).join(' ').toUpperCase()}` }）` : ''}
+            </a>
+          )}
+        </>
+      ) : (
       <svg
         viewBox="0 0 320 140"
         className="h-full w-full opacity-90"
@@ -171,6 +189,7 @@ export function SpaceIllustration({
         <rect x="180" y="66" width="66" height="8" rx="4" fill="rgba(148,163,184,0.35)" />
         <circle cx="258" cy="86" r="14" fill={`hsla(${hue}, 78%, 55%, 0.28)`} />
       </svg>
+      )}
       <span className="absolute left-3 top-3 rounded-full bg-white/85 px-2.5 py-0.5 text-[11px] font-medium text-slate-700 backdrop-blur">
         {tag}
       </span>

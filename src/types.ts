@@ -27,6 +27,10 @@ export interface Facility {
   isDemo: boolean;
   isSimulation?: boolean;
   themeHue?: number;
+  imageUrl?: string;
+  imageCredit?: string;
+  imageSourceUrl?: string;
+  imageLicenseUrl?: string;
 }
 
 export interface Reservation {

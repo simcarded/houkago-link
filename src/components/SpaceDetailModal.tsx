@@ -209,8 +209,8 @@ export function SpaceDetailModal({
           {favoriteError && <p role="alert" className="text-xs text-rose-700">{favoriteError}</p>}
 
           <div>
-            <SpaceIllustration hue={space.themeHue} providerType={space.providerType} label={space.name} />
-            {(space.isDemo || space.isSimulation) && <p className="mt-1 text-[10px] text-slate-500">施設のイメージ図です。実際の施設写真ではありません。</p>}
+            <SpaceIllustration hue={space.themeHue} providerType={space.providerType} label={space.name} imageUrl={space.imageUrl} imageCredit={space.imageCredit} imageSourceUrl={space.imageSourceUrl} imageLicenseUrl={space.imageLicenseUrl} />
+            {(space.isDemo || space.isSimulation) && <p className="mt-1 text-[10px] text-slate-500">フリー素材のイメージ写真です。この施設そのものを撮影した写真ではありません。</p>}
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">

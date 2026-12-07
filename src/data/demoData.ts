@@ -1,5 +1,13 @@
 import type { Facility, RegionStat, Reservation, SearchFilters } from '../types';
 import { todayInJapan } from '../lib/date';
+import facilityImages from './facilityImages';
+
+const facilityImageList = facilityImages as Array<{ index: number; url: string; title: string; creator: string; source: string; license: string }>;
+
+function withFacilityImage<T extends Facility>(space: T, index: number): T {
+  const image = facilityImageList.find((item) => item.index === index);
+  return image ? { ...space, imageUrl: image.url, imageCredit: image.creator || image.title, imageSourceUrl: image.source, imageLicenseUrl: image.license } : space;
+}
 
 export const DEFAULT_FILTERS: SearchFilters = {
   query: '',
@@ -16,7 +24,7 @@ export const DEFAULT_FILTERS: SearchFilters = {
   maxDistanceKm: null,
 };
 
-export const INITIAL_DEMO_SPACES: Facility[] = [
+const seededDemoSpaces: Facility[] = [
   {
     id: 'sp-sakae-civic',
     name: '栄駅前 市民活動ルームB（デモ）',
@@ -234,6 +242,8 @@ export const INITIAL_DEMO_SPACES: Facility[] = [
     themeHue: 198,
   },
 ];
+
+export const INITIAL_DEMO_SPACES: Facility[] = seededDemoSpaces.map((space, index) => withFacilityImage(space, index + 1));
 
 export const INITIAL_REGION_STATS: RegionStat[] = [
   {
