@@ -53,7 +53,9 @@ export function FacilityMap({
   const onSelectRef = useRef(onSelect);
   const selectedIdRef = useRef(selectedId);
   const userLocationRef = useRef(userLocation);
-  const [mapMode, setMapMode] = useState<'osm-vector' | 'gsi-raster'>('osm-vector');
+  // GSI tiles are reachable in the production browser environment; OpenFreeMap
+  // style requests were failing there before the map could initialize.
+  const [mapMode, setMapMode] = useState<'osm-vector' | 'gsi-raster'>('gsi-raster');
   const [mapError, setMapError] = useState(false);
   const selected = spaces.find((space) => space.id === selectedId) || null;
 
@@ -275,7 +277,7 @@ export function FacilityMap({
             onClick={() => setMapMode((mode) => mode === 'osm-vector' ? 'gsi-raster' : 'osm-vector')}
             className="rounded-xl bg-white/90 border border-slate-200 px-2.5 py-1 text-[11px] text-slate-600 hover:bg-white"
           >
-            地図を切り替え
+            {mapMode === 'gsi-raster' ? 'OpenStreetMapに切り替え' : '地理院タイルに切り替え'}
           </button>
         </div>
       </div>
@@ -284,7 +286,7 @@ export function FacilityMap({
         <div ref={containerRef} className="h-full w-full" />
         {mapError && (
           <div role="status" className="absolute inset-x-4 top-4 rounded-xl bg-white/95 p-3 text-xs text-slate-700 shadow">
-            地図を読み込めません。通信を確認するか「地図を切り替え」をお試しください。
+            地図を読み込めません。時間をおいて再度お試しください。
           </div>
         )}
 
