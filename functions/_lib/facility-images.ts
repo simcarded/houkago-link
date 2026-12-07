@@ -17,7 +17,7 @@ const seededIds = [
 export function getFacilityImage(id: string) {
   const demoMatch = /^demo-aichi-(\d{3})$/.exec(id);
   const demoNumber = demoMatch ? Number(demoMatch[1]) : 0;
-  const imageIndex = demoNumber >= 1 && demoNumber <= 92 ? 8 + demoNumber : seededIds.indexOf(id) + 1;
+  const imageIndex = demoNumber >= 1 && demoNumber <= 100 ? 8 + Math.ceil(demoNumber * 85 / 100) : seededIds.indexOf(id) + 1;
   const image = imageList.find((item) => item.index === imageIndex);
   if (!image) return {};
   return {

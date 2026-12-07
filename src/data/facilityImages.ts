@@ -826,8 +826,16 @@ const facilityImages = [
     "creator": "Mikie_B",
     "source": "https://www.flickr.com/photos/196890605@N08/54336433926",
     "license": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  {
+    "index": 93,
+    "id": "8d309880-fa79-4e35-a8f0-79d38523045b",
+    "url": "/images/facilities/facility-093.jpg",
+    "title": "Rovaniemi City Library",
+    "creator": "Ninara",
+    "source": "https://www.flickr.com/photos/37583176@N00/53567457496",
+    "license": "https://creativecommons.org/licenses/by/2.0/"
   }
 ]
-;
 export default facilityImages;
 

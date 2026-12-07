@@ -57,7 +57,7 @@ export function App() {
       setSession(sess);
       const spacesWithImages = spRes.spaces.map((space) => {
         const demoNumber = /^demo-aichi-(\d{3})$/.exec(space.id);
-        const imageIndex = demoNumber ? 8 + Number(demoNumber[1]) : -1;
+        const imageIndex = demoNumber ? 8 + Math.ceil(Number(demoNumber[1]) * 85 / 100) : -1;
         const image = imageIndex > 8 ? facilityImages.find((item) => item.index === imageIndex) : undefined;
         return image ? { ...space, imageUrl: image.url, imageCredit: image.creator || image.title, imageSourceUrl: image.source, imageLicenseUrl: image.license } : space;
       });

@@ -1286,5 +1286,19 @@
     "sourceUrl": "https://www.flickr.com/photos/196890605@N08/54336433926",
     "openverseUrl": "https://api.openverse.org/v1/images/a270ee49-edcf-4560-9039-a5a4429f8759/",
     "attribution": "\"Oxford Union Library\" by Mikie_B is marked with Public Domain Mark 1.0. To view the terms, visit https://creativecommons.org/publicdomain/mark/1.0/."
+  },
+  {
+    "index": 93,
+    "file": "/images/facilities/facility-093.jpg",
+    "imageId": "8d309880-fa79-4e35-a8f0-79d38523045b",
+    "title": "Rovaniemi City Library",
+    "creator": "Ninara",
+    "creatorUrl": "https://www.flickr.com/photos/37583176@N00",
+    "license": "by",
+    "licenseVersion": "2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "sourceUrl": "https://www.flickr.com/photos/37583176@N00/53567457496",
+    "openverseUrl": "https://api.openverse.org/v1/images/8d309880-fa79-4e35-a8f0-79d38523045b/",
+    "attribution": "\"Rovaniemi City Library\" by Ninara is licensed under CC BY 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/2.0/."
   }
 ]
