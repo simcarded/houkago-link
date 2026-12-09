@@ -192,18 +192,30 @@ export function App() {
     setReservations(next);
   };
 
-  const handleCheckIn = async (ticket: string) => {
-    const response = await fetch('/api/checkin', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin',
-      body: JSON.stringify({ ticket }),
-    });
-    const data = await response.json() as { error?: string; reservation?: { id: string; spaceName: string; reserveDate: string; startTime: string; endTime: string } };
-    if (!response.ok || !data.reservation) throw new Error(data.error || 'チェックインできませんでした。');
+  const loadCheckIn = async (ticket: string) => {
+    const response = await fetch(`/api/checkin?ticket=${encodeURIComponent(ticket)}`, { credentials: 'same-origin' });
+    const data = await response.json() as { error?: string; reservation?: { id: string; spaceName: string; reserveDate: string; startTime: string; endTime: string; status: Reservation['status']; checkedInAt: string | null; checkedOutAt: string | null } };
+    if (!response.ok || !data.reservation) throw new Error(data.error || '予約情報を確認できませんでした。');
     setReservations((current) => current.map((r) => r.id === data.reservation?.id
-      ? { ...r, status: 'checked_in', checkInToken: undefined }
+      ? { ...r, status: data.reservation.status, checkedInAt: data.reservation.checkedInAt, checkedOutAt: data.reservation.checkedOutAt }
       : r));
     return data.reservation;
   };
+  const loadCheckInStable = useCallback((ticket: string) => loadCheckIn(ticket), []);
+
+  const handleCheckIn = async (ticket: string, action: 'entry' | 'exit') => {
+    const response = await fetch('/api/checkin', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin',
+      body: JSON.stringify({ ticket, action }),
+    });
+    const data = await response.json() as { error?: string; reservation?: { id: string; spaceName: string; reserveDate: string; startTime: string; endTime: string; status: Reservation['status']; checkedInAt: string | null; checkedOutAt: string | null } };
+    if (!response.ok || !data.reservation) throw new Error(data.error || '入退室を記録できませんでした。');
+    setReservations((current) => current.map((r) => r.id === data.reservation?.id
+      ? { ...r, status: data.reservation.status, checkedInAt: data.reservation.checkedInAt, checkedOutAt: data.reservation.checkedOutAt }
+      : r));
+    return data.reservation;
+  };
+  const handleCheckInStable = useCallback((ticket: string, action: 'entry' | 'exit') => handleCheckIn(ticket, action), []);
 
   if (loading) {
     return <FullPageSkeleton />;
@@ -281,7 +293,7 @@ export function App() {
                     }}
                   />
                 )}
-                {route === '/checkin' && <CheckinPage session={session} onCheckIn={handleCheckIn} />}
+                {route === '/checkin' && <CheckinPage session={session} onCheckIn={handleCheckInStable} onLoad={loadCheckInStable} />}
                 {route === '/admin' && (
                   <AdminPage
                     session={session}

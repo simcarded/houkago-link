@@ -45,6 +45,8 @@ export interface Reservation {
   isDemo?: boolean;
   createdAt: string;
   checkInToken?: string;
+  checkedInAt?: string | null;
+  checkedOutAt?: string | null;
 }
 
 export interface RegionStat {

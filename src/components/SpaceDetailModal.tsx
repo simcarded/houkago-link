@@ -345,7 +345,7 @@ export function SpaceDetailModal({
                   日時: {completed.reserveDate} {completed.startTime}〜{completed.endTime}（{completed.seatsCount}席）
                 </div>
               </div>
-              {completed.isDemo && <div className="rounded-xl bg-white p-3"><div className="mb-2 flex items-center gap-2 text-xs font-semibold text-emerald-900"><QrCode className="h-4 w-4" />チェックイン用QRコード</div><ReservationQr ticket={completed.checkInToken} /></div>}
+              {completed.isDemo && <div className="rounded-xl bg-white p-3"><div className="mb-2 flex items-center gap-2 text-xs font-semibold text-emerald-900"><QrCode className="h-4 w-4" />入退室管理V2 QRコード</div><ReservationQr ticket={completed.checkInToken} /></div>}
               <p className="text-[11px] text-slate-600">
                 デモ予約はアプリ内だけの記録です。施設の予約や実際の利用を保証しません。
               </p>

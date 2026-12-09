@@ -4,6 +4,11 @@ import type { Facility, Reservation, UserSession } from '../types';
 import { GlassCard } from '../components/LiquidUI';
 import { ReservationQr } from '../components/ReservationQr';
 
+function formatEntryExitTime(value?: string | null) {
+  if (!value) return '未記録';
+  return new Intl.DateTimeFormat('ja-JP', { timeZone: 'Asia/Tokyo', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(value)).replace(':', '時') + '分';
+}
+
 interface MyPageProps {
   session: UserSession;
   spaces: Facility[];
@@ -134,7 +139,11 @@ export function MyPage({
                       <Trash2 className="h-3.5 w-3.5" /> 取消
                     </button>
                   </div>
-                  {r.isDemo && r.status === 'confirmed' && <div className="w-full basis-full border-t border-slate-200 pt-2"><ReservationQr ticket={r.checkInToken} compact /></div>}
+                  <div className="w-full basis-full border-t border-slate-200 pt-2 text-xs text-slate-600">
+                    <div>入場時刻：{formatEntryExitTime(r.checkedInAt)}</div>
+                    <div>退場時刻：{formatEntryExitTime(r.checkedOutAt)}</div>
+                  </div>
+                  {r.isDemo && r.status !== 'cancelled' && <div className="w-full basis-full border-t border-slate-200 pt-2"><p className="mb-2 text-xs font-semibold text-slate-700">入退室管理V2</p><ReservationQr ticket={r.checkInToken} compact /></div>}
                 </div>
               ))}
             </div>

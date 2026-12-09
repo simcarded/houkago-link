@@ -30,7 +30,9 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
       status: r.status,
       isDemo: Boolean(r.is_demo),
       createdAt: r.created_at,
-      ...(!allForAdmin && Boolean(Number(r.is_demo)) && r.status === 'confirmed' && env.SESSION_SECRET
+      checkedInAt: r.checked_in_at ?? null,
+      checkedOutAt: r.checked_out_at ?? null,
+      ...(!allForAdmin && Boolean(Number(r.is_demo)) && r.status !== 'cancelled' && env.SESSION_SECRET
         ? { checkInToken: await createCheckInToken(String(r.id), String(r.reserve_date), String(r.end_time), env.SESSION_SECRET) }
         : {}),
     }))),

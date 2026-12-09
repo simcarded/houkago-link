@@ -21,8 +21,8 @@ export function ReservationQr({ ticket, compact = false }: { ticket?: string; co
   if (!image) return <p className="text-[11px] text-slate-600">QRコードを準備しています…</p>;
   return (
     <div className={`flex items-center gap-3 ${compact ? '' : 'flex-col sm:flex-row sm:items-center'}`}>
-      <img src={image} alt="デモ予約のチェックイン用QRコード" className={`${compact ? 'h-24 w-24' : 'h-36 w-36'} rounded-lg border border-slate-200 bg-white p-1`} />
-      <p className="text-[11px] leading-relaxed text-slate-700">スマートフォンのカメラで読み取ると、デモチェックイン画面を開けます。予約IDや氏名はQRに含めていません。</p>
+      <img src={image} alt="入退室管理V2 デモ予約用QRコード" className={`${compact ? 'h-24 w-24' : 'h-36 w-36'} rounded-lg border border-slate-200 bg-white p-1`} />
+      <p className="text-[11px] leading-relaxed text-slate-700">予約した本人が読み取ってください。入場後に同じQRをもう一度開くと退場を記録できます。予約IDや氏名はQRに含めていません。</p>
     </div>
   );
 }
