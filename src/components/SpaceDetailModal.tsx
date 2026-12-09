@@ -5,11 +5,13 @@ import {
   Calendar,
   CheckCircle2,
   Clock,
+  ContactRound,
   ExternalLink,
   Heart,
   MapPin,
   Plug,
   QrCode,
+  ShieldCheck,
   Users,
   VolumeX,
   Wifi,
@@ -303,6 +305,30 @@ export function SpaceDetailModal({
             </div>
           </div>
 
+          <section data-testid="safety-info" className="liquid-glass-subtle rounded-2xl p-4 space-y-3">
+            <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
+              <ShieldCheck className="h-4 w-4 text-blue-700" /> 見守り・防犯設備
+            </div>
+            <p className="text-xs leading-relaxed text-slate-600">{space.isDemo || space.isSimulation ? '利用前に施設へ確認する項目です。デモ施設のため、実際の設備や見守り体制は登録・確認されていません。' : '本アプリでは設備情報を掲載していません。利用前に施設の案内をご確認ください。'}</p>
+            <div className="grid gap-2 text-xs sm:grid-cols-3">
+              <div className="rounded-xl border border-slate-200 bg-white/80 p-3">
+                <ContactRound className="mb-1 h-4 w-4 text-blue-700" />
+                <div className="font-semibold text-slate-800">スタッフの在室時間</div>
+                <div className="mt-1 text-slate-500">施設へ確認</div>
+              </div>
+              <div className="rounded-xl border border-slate-200 bg-white/80 p-3">
+                <QrCode className="mb-1 h-4 w-4 text-blue-700" />
+                <div className="font-semibold text-slate-800">入退室の方法</div>
+                <div className="mt-1 text-slate-500">施設へ確認</div>
+              </div>
+              <div className="rounded-xl border border-slate-200 bg-white/80 p-3">
+                <ShieldCheck className="mb-1 h-4 w-4 text-blue-700" />
+                <div className="font-semibold text-slate-800">防犯・緊急時の案内</div>
+                <div className="mt-1 text-slate-500">施設へ確認</div>
+              </div>
+            </div>
+          </section>
+
           {completed ? (
             <motion.div
               initial={{ opacity: 0, scale: 0.96 }}
@@ -339,6 +365,17 @@ export function SpaceDetailModal({
           ) : (
             <div className="rounded-2xl bg-white/80 border border-slate-200/80 p-4 space-y-3">
               <div className="text-sm font-bold text-slate-900">{space.isDemo ? '利用日時のデモ予約' : '利用日時の予約'}</div>
+              <div className="grid grid-cols-2 gap-2 text-xs">
+                <div className="rounded-xl bg-blue-50 p-3">
+                  <div className="text-slate-600">現在の空席目安</div>
+                  <div className="mt-1 font-bold text-blue-800">{space.availableSeats} / {space.totalSeats}席</div>
+                </div>
+                <div className="rounded-xl bg-amber-50 p-3">
+                  <div className="text-slate-600">混雑の目安</div>
+                  <div className="mt-1 font-bold text-amber-800">{space.isDemo || space.isSimulation ? '17時台 やや混雑' : '予約時に空席を再確認'}</div>
+                  {(space.isDemo || space.isSimulation) && <div className="text-[10px] text-slate-500">参考値</div>}
+                </div>
+              </div>
               <div className="grid grid-cols-1 sm:grid-cols-4 gap-2.5 text-xs">
                 <label className="space-y-1">
                   <span className="text-slate-600 flex items-center gap-1">
