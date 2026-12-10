@@ -1,0 +1,16 @@
+{
+  "id": "/",
+  "name": "放課後Link",
+  "short_name": "放課後Link",
+  "description": "放課後の学習場所を見つけるアプリ",
+  "lang": "ja-JP",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#29294f",
+  "theme_color": "#29294f",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

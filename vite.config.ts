@@ -12,7 +12,7 @@ function offlineShell() {
       const output = 'dist';
       const assets = readdirSync(join(output, 'assets')).map((file) => `/assets/${file}`);
       const version = createHash('sha256').update(readFileSync(join(output, 'index.html'))).digest('hex').slice(0, 16);
-      const files = ['/', ...assets];
+      const files = ['/', '/manifest.webmanifest', '/icons/icon-32.png', '/icons/icon-180.png', '/icons/icon-192.png', '/icons/icon-512.png', ...assets];
       writeFileSync(join(output, 'sw.js'), `
 const CACHE = ${JSON.stringify(`houkago-shell-${version}`)};
 const FILES = ${JSON.stringify(files)};

@@ -31,9 +31,7 @@ export function Navbar({ currentRoute, onNavigate, session, dataSource }: Navbar
             onClick={() => onNavigate('/')}
             className="flex items-center gap-2.5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-xl"
           >
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-white font-bold text-sm shadow-sm">
-              放L
-            </div>
+            <img src="/icons/icon-192.png" alt="" className="h-10 w-10 rounded-xl object-cover shadow-sm ring-1 ring-white/70" />
             <div>
               <div className="text-sm sm:text-base font-bold tracking-tight text-slate-900">
                 放課後Link

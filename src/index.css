@@ -10,13 +10,31 @@
 
   body {
     background:
-      radial-gradient(circle at 12% 8%, rgba(191, 219, 254, 0.55), transparent 42%),
-      radial-gradient(circle at 88% 15%, rgba(224, 242, 254, 0.65), transparent 40%),
-      radial-gradient(circle at 50% 95%, rgba(219, 234, 254, 0.45), transparent 45%),
-      #f5f8fc;
+      radial-gradient(circle at 12% 8%, rgba(214, 207, 237, 0.4), transparent 42%),
+      radial-gradient(circle at 88% 15%, rgba(234, 229, 246, 0.62), transparent 40%),
+      radial-gradient(circle at 50% 95%, rgba(249, 232, 166, 0.16), transparent 45%),
+      #f7f6fb;
     min-height: 100vh;
     color: #0f172a;
   }
+}
+
+@layer utilities {
+  .bg-blue-600 { background-color: #29294f; }
+  .hover\:bg-blue-700:hover { background-color: #40406f; }
+  .text-blue-500, .text-blue-600, .text-blue-700, .text-blue-800, .text-blue-900 { color: #34345f; }
+  .bg-blue-50 { background-color: #f1eff8; }
+  .bg-blue-50\/70 { background-color: rgb(241 239 248 / 0.7); }
+  .bg-blue-50\/90 { background-color: rgb(241 239 248 / 0.9); }
+  .bg-blue-100 { background-color: #e8e5f3; }
+  .bg-blue-500 { background-color: #d7bd55; }
+  .border-blue-100, .border-blue-200, .border-blue-300 { border-color: #d6d1e7; }
+  .border-blue-200\/70 { border-color: rgb(214 209 231 / 0.7); }
+  .border-blue-200\/80 { border-color: rgb(214 209 231 / 0.8); }
+  .ring-blue-500 { --tw-ring-color: #d7bd55; }
+  .ring-blue-500\/70 { --tw-ring-color: rgb(215 189 85 / 0.7); }
+  .focus\:ring-blue-500:focus { --tw-ring-color: #d7bd55; }
+  .focus-visible\:ring-blue-500:focus-visible { --tw-ring-color: #d7bd55; }
 }
 
 .liquid-glass {
